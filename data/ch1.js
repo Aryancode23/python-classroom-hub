@@ -555,9 +555,249 @@ window.C68_CHAPTERS = [
       }
     ]
   },
-  { id: 4, status: "upcoming", title: "Chapter 4: Input & Output", subtitle: "2 Lessons • input(), Prompts, Casting & Student Info Program", videoFile: "videos/ch4.mp4", videoDuration: "Phase 4", videoDesc: "Dabbu creates a program that asks Sir's name, age and favourite subject." },
-  { id: 5, status: "upcoming", title: "Chapter 5: Operators & Expressions", subtitle: "2 Lessons • Arithmetic (/ vs //), Comparison, Logical & BODMAS", videoFile: "videos/ch5.mp4", videoDuration: "Phase 5", videoDesc: "Dabbu calculates shopping bills and gets confused between / and //." },
-  { id: 6, status: "upcoming", title: "Chapter 6: Conditional Statements", subtitle: "3 Lessons • if, if-else, if-elif-else, UPI Green/Red & Nested if", videoFile: "videos/ch6.mp4", videoDuration: "Phase 6", videoDesc: "Dabbu asks Sir how Python decides whether a student has passed or failed." },
-  { id: 7, status: "upcoming", title: "Chapter 7: Iteration Statements (Loops)", subtitle: "3 Lessons • while, for, range(), break/continue/pass & Patterns", videoFile: "videos/ch7.mp4", videoDuration: "Phase 7", videoDesc: "Dabbu gets tired of writing her name 100 times, and Sir introduces loops." },
-  { id: 8, status: "upcoming", title: "Chapter 8: Practical Programs & Revision", subtitle: "2 Lessons • Tables, Even/Odd, Grade Calculator & Bug-Hunt", videoFile: "videos/ch8.mp4", videoDuration: "Phase 8", videoDesc: "Sir & Dabbu Grand Revision Challenge!" }
+  {
+    id: 4, status: "ready",
+    title: "Chapter 4: Input & Output",
+    subtitle: "2 Lessons • input(), Prompts, Casting & Student Form",
+    videoFile: "videos/ch4.mp4", videoDuration: "1:39",
+    videoTitle: "Dabbu Asks Sir's Name, Age & Favourite Subject!",
+    videoDesc: "Input & Output, input() prompt, storing in variables, why input() returns a string, int()/float() casting & Student Info Program.",
+    videoQuestions: [
+      "1. Python का input() function हमेशा किस Data Type में जवाब देता है?",
+      "2. input() के अंदर लिखे सवाल को क्या कहते हैं?",
+      "3. User से उम्र (age) लेकर उसमें 5 जोड़ने के लिए क्या लगाना ज़रूरी है?"
+    ],
+    lessons: [
+      {
+        id: "4.1",
+        title: "Lesson 4.1: Input, Output, input() Function, Prompt & String Return",
+        intro: "आज इस lesson में {S} {seekh} कि Input और Output क्या हैं, input() कैसे यूज़र से जानकारी लेता है, और input() हमेशा String क्यों लौटाता है।",
+        prereq: "Chapter 3 (Variables और int/str Data Types)।",
+        simulators: ["input_lab"],
+        visualCards: [
+          {
+            icon: "⌨️", badge: "Q1", heading: "Input, Output aur input() Function kya hai?",
+            desc: "Keyboard से computer को जानकारी देना Input है (input() function) और स्क्रीन पर परिणाम दिखाना Output है (print() function)।",
+            visual: `<div class="inline-flex flex-wrap items-center gap-2 text-xs font-mono bg-slate-950 px-3 py-2 rounded-lg text-sky-300">⌨️ input("Name: ") → 📦 name → 📺 print(name)</div>`
+          },
+          {
+            icon: "💬", badge: "Q2", heading: "Input Prompt kya hota hai aur input() hamesha String kyun deta hai?",
+            desc: 'input("Enter Name: ") के अंदर लिखे सवाल को Prompt कहते हैं। input() हमेशा Text (str) ही लौटाता है — चाहे user number ही क्यों न टाइप करे!',
+            visual: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono"><div class="p-2 rounded bg-rose-950/70 text-rose-200">age = input("Age: ") → "12" (str!)</div><div class="p-2 rounded bg-emerald-950/70 text-emerald-200">age = int(input("Age: ")) → 12 (int ✓)</div></div>`
+          }
+        ],
+        realLife: ["ATM Machine: स्क्रीन पर 'Enter PIN' = Prompt, आपका टाइप करना = input(), रसीद = print()!"],
+        withIt: "input() से हर यूज़र अपना खुद का नाम व नंबर डालकर interactive program चला सकता है।",
+        withoutIt: "बिना input() के program हर बार एक ही fixed उत्तर दिखाएगा।",
+        mistakes: [{ bad: 'age = input("Age: "); print(age + 5)', fix: 'int() लगाओ: age = int(input("Age: ")); print(age + 5)' }],
+        revision: ["input() हमेशा str देता है।", "Math के लिए int(input()) या float(input()) लगाओ।"],
+        enNotes: ["Lesson 4.1: Input & Output", "- input(prompt) reads keyboard input and always returns a str.", "- Store input in a variable: name = input(\"Enter name: \").", "- Wrap with int() or float() before performing arithmetic."],
+        practice: [
+          { lvl: "Level 1 • Basic", q: "input() function हमेशा किस Data Type में मान लौटाता है?", a: "String (str)।" },
+          { lvl: "Level 2 • Understanding", q: "Prompt किसे कहते हैं?", a: "input() के brackets के अंदर यूज़र को दिखाया जाने वाला संदेश/सवाल।" },
+          { lvl: "Level 3 • Trace", q: 'अगर user "20" टाइप करे, तो int(input()) + 5 क्या देगा?', a: "25" },
+          { lvl: "Level 4 • Debugging", q: 'गलती सुधारो: n = input("Num: "); print(n + 10)', a: 'n = int(input("Num: ")); print(n + 10)' },
+          { lvl: "Level 5 • Application", q: "{S} का नाम व कक्षा पूछकर print करने का 3-लाइन code लिखो।", a: 'n = input("Name: ")\nc = input("Class: ")\nprint(n, c)' },
+          { lvl: "Level 6 • Challenge", q: "दो numbers input लेकर उनका जोड़ (sum) दिखाने का code लिखो।", a: 'a = int(input("A: "))\nb = int(input("B: "))\nprint(a + b)' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 5, status: "ready",
+    title: "Chapter 5: Operators & Expressions",
+    subtitle: "2 Lessons • Arithmetic (/ vs //), Comparison, Logical & BODMAS",
+    videoFile: "videos/ch5.mp4", videoDuration: "1:48",
+    videoTitle: "Dabbu's Canteen Bill! (/ vs // and = vs ==)",
+    videoDesc: "Operators, Operands, Expressions, Arithmetic (+ - * / // % **), Assignment (= += -=), Comparison (== != > <), Logical (and or not) & BODMAS.",
+    videoQuestions: [
+      "1. 10 / 3 और 10 // 3 के उत्तर में क्या अंतर है?",
+      "2. '=' और '==' में क्या फर्क है?",
+      "3. BODMAS नियम में सबसे पहले क्या हल होता है?"
+    ],
+    lessons: [
+      {
+        id: "5.1",
+        title: "Lesson 5.1: Arithmetic (/ vs // vs %), Assignment, Comparison, Logical & BODMAS",
+        intro: "आज इस lesson में {S} {samjh} कि Operators, Operands और Expressions क्या हैं, / बनाम // बनाम %, = बनाम ==, Logical Operators और BODMAS कैसे काम करते हैं।",
+        prereq: "Chapter 3–4 (Variables, Numbers और input)।",
+        simulators: ["ops_lab"],
+        visualCards: [
+          {
+            icon: "➗", badge: "Q1", heading: "/ , // aur % (Modulus) me kya antar hai?",
+            desc: "/ (Normal Division) दशमलव में उत्तर देता है (10 / 3 = 3.33)। // (Floor Division) सिर्फ़ पूरा भागफल देता है (3)। % (Modulus) बचा हुआ शेषफल देता है (1)! ** Power निकालता है।",
+            visual: `<div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-xs font-mono"><div class="p-2 rounded bg-slate-950 text-sky-300">10 / 3 → 3.33</div><div class="p-2 rounded bg-slate-950 text-emerald-300">10 // 3 → 3 (Floor)</div><div class="p-2 rounded bg-slate-950 text-amber-300">10 % 3 → 1 (Rem)</div></div>`
+          },
+          {
+            icon: "⚖️", badge: "Q2", heading: "= aur == me kya antar hai? (Logical: and, or, not)",
+            desc: "Single '=' value store करता है (x = 10)। Double '==' तुलना करके True या False देता है (x == 10 → True)! Logical 'and' तभी True जब दोनों सही हों; 'or' जब कोई एक सही हो; 'not' उल्टा कर देता है।",
+            visual: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono"><div class="p-2 rounded bg-sky-500/15 border border-sky-400/40">x = 10  (Store / Assignment)</div><div class="p-2 rounded bg-fuchsia-500/15 border border-fuchsia-400/40">x == 10 → True (Compare!)</div></div>`
+          },
+          {
+            icon: "📐", badge: "Q3", heading: "Operator Precedence (BODMAS) kyun zaroori hai?",
+            desc: "पहले () brackets, फिर **, फिर *, /, //, %, और अंत में +, - चलते हैं! 80 + 90 / 2 गलत 125.0 देता है; सही औसत के लिए (80 + 90) / 2 = 85.0 लिखें!",
+            visual: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono"><div class="p-2 rounded bg-rose-950/70 text-rose-200">✕ 80 + 90 / 2 → 125.0</div><div class="p-2 rounded bg-emerald-950/70 text-emerald-200">✓ (80 + 90) / 2 → 85.0</div></div>`
+          }
+        ],
+        realLife: ["10 चॉकलेट 3 दोस्तों में बाँटना: हर दोस्त को 10 // 3 = 3 मिलेंगी और 10 % 3 = 1 बचेगी!"],
+        withIt: "सही operators और () brackets से हर बिल और औसत बिल्कुल सटीक आता है।",
+        withoutIt: "Brackets भूलने पर Logical Error से गलत औसत निकलता है!",
+        mistakes: [{ bad: "if x = 10: (Single = लगाना)", fix: "Comparison के लिए double == लगाओ: if x == 10:" }],
+        revision: ["/ = Decimal | // = Floor | % = Remainder | ** = Power।", "= Store करता है | == Compare करता है | BODMAS में () सबसे पहले!"],
+        enNotes: ["Lesson 5.1: Operators & Precedence", "- Arithmetic: +, -, *, /, // (floor), % (modulus), ** (power).", "- Assignment: =, +=, -= | Comparison: ==, !=, >, <, >=, <=.", "- Logical: and, or, not | Precedence: () > ** > *, /, //, % > +, -."],
+        practice: [
+          { lvl: "Level 1 • Basic", q: "10 // 3 और 10 % 3 का output क्या होगा?", a: "10 // 3 = 3 और 10 % 3 = 1।" },
+          { lvl: "Level 2 • Understanding", q: "'=' और '==' में क्या अंतर है?", a: "'=' value store करता है; '==' तुलना करके True या False देता है।" },
+          { lvl: "Level 3 • Trace", q: "print(2 ** 3) क्या दिखाएगा?", a: "8 (2 की घात 3 = 8)।" },
+          { lvl: "Level 4 • Debugging", q: "गलती सुधारो: avg = 80 + 90 / 2", a: "avg = (80 + 90) / 2" },
+          { lvl: "Level 5 • Application", q: "25 टॉफियाँ 4 बच्चों में बराबर बाँटने पर कितनी बचेंगी? Code लिखो।", a: "print(25 % 4)  # 1" },
+          { lvl: "Level 6 • Challenge", q: "True and False का उत्तर क्या होगा? और True or False का?", a: "True and False = False | True or False = True।" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 6, status: "ready",
+    title: "Chapter 6: Conditional Statements",
+    subtitle: "3 Lessons • if, if-else, if-elif-else, UPI Green/Red & Nested if",
+    videoFile: "videos/ch6.mp4", videoDuration: "1:36",
+    videoTitle: "How Python Decides Pass/Fail & UPI Green Tick!",
+    videoDesc: "Decision-making, Boolean True/False, if, Colon (:), 4-space Indentation, if-else, if-elif-else, logical conditions & Nested if.",
+    videoQuestions: [
+      "1. if, elif और else के अंत में कौन-सा निशान लगाना ज़रूरी है?",
+      "2. UPI App में payment fail होने पर कौन-सा block चलता है?",
+      "3. एक if के अंदर दूसरा if लिखने को क्या कहते हैं?"
+    ],
+    lessons: [
+      {
+        id: "6.1",
+        title: "Lesson 6.1: Decision-Making, if, if-else, if-elif-else & Nested if",
+        intro: "आज इस lesson में {S} {seekh} कि Python कैसे फैसले लेता है (if, if-else, if-elif-else, Nested if), Colon (:) और 4 Spaces Indentation क्यों ज़रूरी हैं।",
+        prereq: "Chapter 5 (Comparison ==, >= और Logical and/or)।",
+        simulators: ["upi_lab"],
+        visualCards: [
+          {
+            icon: "✅", badge: "Q1", heading: "if aur if-else kaise kaam karte hain? (UPI App Example)",
+            desc: "हर UPI App में if-else चलता है: अगर payment_done True है तो GREEN TICK (if block), वरना RED CROSS (else block)! लाइन के अंत में Colon (:) और अंदर 4 Spaces (Indentation) ज़रूरी हैं।",
+            visual: `<div class="rounded-lg bg-slate-950 p-2.5 text-xs font-mono text-emerald-300">if paid == True:<br>&nbsp;&nbsp;&nbsp;&nbsp;print("GREEN TICK ✅")<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;print("RED CROSS ❌")</div>`
+          },
+          {
+            icon: "🚦", badge: "Q2", heading: "if-elif-else aur Nested if kab lagate hain?",
+            desc: "जब 2 से ज़्यादा विकल्प हों (जैसे Grade A, Grade B, Try Again) तो if-elif-else ladder लगाते हैं। और जब एक शर्त के अंदर दूसरी शर्त जाँचनी हो तो उसे Nested if कहते हैं!",
+            visual: `<div class="flex flex-wrap gap-1.5 text-xs font-bold"><span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-600 dark:text-emerald-300">if ≥ 80 → Grade A</span><span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-600 dark:text-amber-300">elif ≥ 50 → Grade B</span><span class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-600 dark:text-rose-300">else → Try Again</span></div>`
+          }
+        ],
+        realLife: ["Traffic Signal: Green → Go, Yellow → Slow, Red → Stop!", "School Result: marks >= 33 → Pass, else → Try Again!"],
+        withIt: "Program समझदार बनता है और UPI payment, Pass/Fail व Grade खुद तय करता है।",
+        withoutIt: "हर लाइन आँख बंद करके चलेगी — ₹0 balance पर भी ATM पैसे देने लगेगा!",
+        mistakes: [{ bad: "if marks >= 33 (Colon : भूल जाना या 4 spaces न देना)", fix: "अंत में : लगाओ और अगली लाइन 4 spaces आगे से लिखो!" }],
+        revision: ["Colon (:) नया Code Block शुरू करता है | 4 Spaces = Indentation।", "2 विकल्प = if-else | ज़्यादा विकल्प = if-elif-else | if के अंदर if = Nested if।"],
+        enNotes: ["Lesson 6.1: Conditional Statements", "- if checks a Boolean condition (True/False) ending with a colon (:).", "- Indented lines (4 spaces) form the code block.", "- if-else handles two paths; if-elif-else handles multiple paths; nested if places an if inside another if."],
+        practice: [
+          { lvl: "Level 1 • Basic", q: "if लाइन के अंत में कौन-सा चिह्न लगाना अनिवार्य है?", a: "Colon (:)" },
+          { lvl: "Level 2 • Understanding", q: "Indentation के लिए आमतौर पर कितने spaces छोड़ते हैं?", a: "4 Spaces।" },
+          { lvl: "Level 3 • Trace", q: "अगर marks = 40 हों और शर्त marks >= 33 हो, तो Pass आएगा या Fail?", a: "Pass!" },
+          { lvl: "Level 4 • Debugging", q: "गलती सुधारो: if age >= 18\\nprint('Vote')", a: "if age >= 18:\\n    print('Vote')  (Colon और 4 spaces लगाओ!)" },
+          { lvl: "Level 5 • Application", q: "किसी number को Positive या Negative चेक करने का if-else लिखो।", a: 'if n >= 0:\n    print("Positive")\nelse:\n    print("Negative")' },
+          { lvl: "Level 6 • Challenge", q: "Grade A (>=80), Grade B (>=50), और else Try Again के लिए if-elif-else लिखो।", a: 'if m >= 80:\n    print("Grade A")\nelif m >= 50:\n    print("Grade B")\nelse:\n    print("Try Again")' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 7, status: "ready",
+    title: "Chapter 7: Iteration Statements (Loops)",
+    subtitle: "3 Lessons • while, for, range(), break/continue/pass & Patterns",
+    videoFile: "videos/ch7.mp4", videoDuration: "1:40",
+    videoTitle: "Dabbu Writes Her Name 100 Times — Enter Loops!",
+    videoDesc: "Repetition/Iteration, while loop (init, condition, update), Infinite loop, for loop, range(start, stop, step), break/continue/pass & Nested loops.",
+    videoQuestions: [
+      "1. while loop में Updating भूल जाने पर क्या होता है?",
+      "2. range(1, 6) में 6 क्यों नहीं आता?",
+      "3. break और continue में क्या अंतर है?"
+    ],
+    lessons: [
+      {
+        id: "7.1",
+        title: "Lesson 7.1: while Loop, for Loop, range(), break / continue / pass & Nested Loops",
+        intro: "आज इस lesson में {S} {seekh} कि Loops क्या हैं, while और for loop कैसे चलते हैं, range(start, stop, step) और break/continue/pass का क्या काम है।",
+        prereq: "Chapter 6 (Colon :, Indentation और Conditions)।",
+        simulators: ["loop_lab"],
+        visualCards: [
+          {
+            icon: "🔁", badge: "Q1", heading: "while Loop ke 3 Hisse & Infinite Loop kya hai?",
+            desc: "while loop तब तक चलता है जब तक शर्त True रहे। 3 हिस्से: (1) Initialization (i = 1), (2) Condition (i <= 5), (3) Updating (i = i + 1)। Updating भूल गए तो loop कभी नहीं रुकेगा (Infinite Loop)!",
+            visual: `<div class="rounded-lg bg-slate-950 p-2.5 text-xs font-mono text-sky-300">i = 1            # 1. Start<br>while i &lt;= 3:    # 2. Condition<br>&nbsp;&nbsp;&nbsp;&nbsp;print(i)<br>&nbsp;&nbsp;&nbsp;&nbsp;i = i + 1    # 3. Update ✓</div>`
+          },
+          {
+            icon: "🎯", badge: "Q2", heading: "for Loop, range(start, stop, step) aur break / continue / pass",
+            desc: "for loop और range(1, 6) एक से पाँच तक चलता है (stop संख्या शामिल नहीं होती!)। break loop तुरंत तोड़ता है, continue एक बारी छोड़ता है, pass खाली placeholder है। Loop के अंदर Loop = Nested Loop!",
+            visual: `<div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-xs font-bold"><div class="p-2 rounded bg-rose-500/15 border border-rose-400/40">🛑 break: तुरंत बाहर</div><div class="p-2 rounded bg-amber-500/15 border border-amber-400/40">⏭️ continue: 1 Step Skip</div><div class="p-2 rounded bg-sky-500/15 border border-sky-400/40">⬜ pass: खाली जगह</div></div>`
+          }
+        ],
+        realLife: ["100 बार नाम लिखने के लिए हाथ से नहीं — सिर्फ़ 2 लाइन का for loop!"],
+        withIt: "हज़ारों repetitions सिर्फ़ 2–3 लाइनों में अपने आप हो जाते हैं।",
+        withoutIt: "100 बार print() हाथ से लिखना पड़ेगा; और Update न करने पर Infinite Loop!",
+        mistakes: [{ bad: "while loop में i = i + 1 भूल जाना।", fix: "हमेशा loop body के अंदर counter update करो ताकि loop रुक सके!" }],
+        revision: ["while = Condition तक | for + range(start, stop, step) = Fixed गिनती (stop excluded)।", "break = Stop | continue = Skip | pass = Empty placeholder।"],
+        enNotes: ["Lesson 7.1: Iteration Statements (Loops)", "- Loop repeats a block of code automatically.", "- while loop needs initialization, condition, and update (missing update causes an infinite loop).", "- for loop with range(start, stop, step) excludes stop.", "- break stops the loop; continue skips one iteration; pass is a no-op."],
+        practice: [
+          { lvl: "Level 1 • Basic", q: "range(1, 5) कौन-सी संख्याएँ बनाएगा?", a: "1, 2, 3, 4 (5 शामिल नहीं होता)।" },
+          { lvl: "Level 2 • Understanding", q: "Infinite Loop कब बनता है?", a: "जब while loop की condition कभी False न हो (जैसे counter update न करना)।" },
+          { lvl: "Level 3 • Trace", q: "range(2, 10, 2) क्या देगा?", a: "2, 4, 6, 8 (step = 2)।" },
+          { lvl: "Level 4 • Debugging", q: "break और continue में क्या अंतर है?", a: "break पूरे loop को रोक देता है; continue सिर्फ़ वर्तमान बारी को छोड़कर आगे बढ़ता है।" },
+          { lvl: "Level 5 • Application", q: "for loop से 5 का पहाड़ा (5 से 50 तक) लिखो।", a: 'for i in range(1, 11):\n    print(5 * i)' },
+          { lvl: "Level 6 • Challenge", q: "10 से 1 तक उल्टी गिनती के लिए range() क्या होगा?", a: "range(10, 0, -1)" }
+        ]
+      }
+    ]
+  },
+  {
+    id: 8, status: "ready",
+    title: "Chapter 8: Practical Programs & Revision",
+    subtitle: "2 Lessons • Tables, Even/Odd, Grade Calculator, Patterns & Exam Tips",
+    videoFile: "videos/ch8.mp4", videoDuration: "1:49",
+    videoTitle: "Sir & Dabbu Grand Revision Challenge!",
+    videoDesc: "Multiplication tables, Even/Odd, Sum of numbers, Marks & Grade Calculator, Star Patterns, Output Prediction & Find-the-Error tips.",
+    videoQuestions: [
+      "1. किसी संख्या को Even (सम) चेक करने के लिए कौन-सा operator लगता है?",
+      "2. Star Pattern बनाने के लिए किस तरह का loop उपयोग होता है?",
+      "3. Exam में code चेक करने की 3 Golden Tips क्या हैं?"
+    ],
+    lessons: [
+      {
+        id: "8.1",
+        title: "Lesson 8.1: Super-Hit Practical Programs, Star Patterns & Grand Revision",
+        intro: "बधाई हो! आज आखिरी lesson में {S} {seekh} कि Chapters 1–7 को मिलाकर असली Exam Programs (Table, Even/Odd, Sum, Grade Calculator, Star Patterns) कैसे बनाते हैं!",
+        prereq: "Chapters 1 से 7 तक के सारे concepts।",
+        simulators: ["pattern_lab"],
+        visualCards: [
+          {
+            icon: "🏆", badge: "Program 1 & 2", heading: "Even/Odd Checker aur Multiplication Table",
+            desc: "Modulus (% 2 == 0) बताता है कि संख्या Even है या Odd! और for i in range(1, 11) किसी भी संख्या का पहाड़ा 2 लाइनों में छाप देता है।",
+            visual: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono"><div class="p-2.5 rounded bg-slate-950 text-sky-300">if n % 2 == 0: print("Even")<br>else: print("Odd")</div><div class="p-2.5 rounded bg-slate-950 text-emerald-300">for i in range(1, 11):<br>&nbsp;&nbsp;&nbsp;&nbsp;print(7 * i)</div></div>`
+          },
+          {
+            icon: "⭐", badge: "Program 3 & 4", heading: "Sum of Numbers (1 to N) aur Star Pattern",
+            desc: "Loop में total += i जोड़कर 1 से N तक का योग निकलता है, और print('*' * i) या Nested Loop से सुंदर Star Patterns बनते हैं!",
+            visual: `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono"><div class="p-2.5 rounded bg-slate-950 text-amber-300">total = 0<br>for i in range(1, 6): total += i<br>print(total)  # 15</div><div class="p-2.5 rounded bg-slate-950 text-fuchsia-300">for i in range(1, 5):<br>&nbsp;&nbsp;&nbsp;&nbsp;print("*" * i)</div></div>`
+          }
+        ],
+        realLife: ["School Exam Preparation: यही 5 programs Class 6, 7 और 8 के practical व theory exams में सबसे ज़्यादा पूछे जाते हैं!"],
+        withIt: "सारे concepts को मिलाकर practical programs बनाने से आप स्वतंत्र रूप से कोई भी problem solve कर सकते हैं।",
+        withoutIt: "सिर्फ़ theory रटने से exam में output prediction और bug-hunt सवाल कठिन लगते हैं।",
+        mistakes: [{ bad: "Even/Odd में n / 2 == 0 लिखना।", fix: "हमेशा Remainder (%) चेक करो: if n % 2 == 0:" }],
+        revision: ["Even/Odd: n % 2 == 0 | Table: range(1, 11) | Sum: total += i।", "Exam Checklist: छोटा print(), सही Quotes, Colon (:), 4 Spaces और = vs ==!"],
+        enNotes: ["Lesson 8.1: Practical Programs & Exam Revision", "- Even/Odd: Check n % 2 == 0.", "- Multiplication Table: for i in range(1, 11): print(n * i).", "- Sum of 1..N: Initialize total = 0 and add total += i inside loop.", "- Star Patterns: for i in range(1, rows + 1): print('*' * i)."],
+        practice: [
+          { lvl: "Level 1 • Basic", q: "Even number चेक करने की सही शर्त क्या है?", a: "n % 2 == 0" },
+          { lvl: "Level 2 • Understanding", q: "Sum program में loop से पहले total = 0 क्यों रखते हैं?", a: "ताकि जोड़ की शुरुआत 0 से हो सके (Initialization)।" },
+          { lvl: "Level 3 • Trace", q: 'print("*" * 4) का output क्या होगा?', a: "****" },
+          { lvl: "Level 4 • Debugging", q: "गलती सुधारो: if n / 2 == 0: print('Even')", a: "if n % 2 == 0: print('Even')" },
+          { lvl: "Level 5 • Application", q: "1 से 10 तक सभी संख्याओं का जोड़ निकालने का code लिखो।", a: "s = 0\nfor i in range(1, 11):\n    s = s + i\nprint(s)  # 55" },
+          { lvl: "Level 6 • Challenge", q: "1 से 20 तक सिर्फ़ Even संख्याएँ print करने का code लिखो।", a: "for i in range(2, 21, 2):\n    print(i)" }
+        ]
+      }
+    ]
+  }
 ];

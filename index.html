@@ -1,9 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Python Classroom (Classes 6–8)</title>
+  <title>Python Classroom — Classes 6, 7 &amp; 8 &bull; All 8 Chapters</title>
+  <meta property="og:title" content="Python Classroom — Classes 6, 7 &amp; 8 &bull; All 8 Chapters<meta property="og:description" content="Interactive Python course for Classes 6–8 with Hindi/Hinglish explanations, interactive simulators, English copy notes, and 8 full Sir &amp; Dabbu videos." />
+
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>tailwind.config = { darkMode: 'class' };</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,7 +21,7 @@
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-extrabold flex items-center justify-center text-sm shrink-0">Py</div>
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-extrabold truncate">Python Classroom</h1>
-          <p class="text-[10px] sm:text-xs text-muted truncate">Classes 6, 7 &amp; 8 â€¢ 8 Chapters â€¢ Phase 3</p>
+          <p class="text-[10px] sm:text-xs text-muted truncate">Classes 6, 7 &amp; 8 &bull; All 8 Chapters</p>
         </div>
       </div>
       <nav class="hidden md:flex items-center gap-1 card-muted p-1 rounded-xl">
@@ -28,10 +30,10 @@
         <button type="button" data-nav="lab" class="top-nav-btn">Python Lab</button>
       </nav>
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <span id="xpBadge" class="px-2 py-1 rounded-full bg-amber-400/20 text-amber-600 dark:text-amber-300 text-[11px] font-extrabold">âš¡ 0 XP</span>
+        <span id="xpBadge" class="px-2 py-1 rounded-full bg-amber-400/20 text-amber-600 dark:text-amber-300 text-[11px] font-extrabold">&#9889; 0 XP</span>
         <select id="studentSelect" aria-label="Student name" class="card-muted text-xs font-bold rounded-lg px-2 py-1.5"></select>
-        <button id="themeBtn" type="button" class="px-2.5 py-1.5 rounded-lg card-muted text-xs font-bold">â˜€ï¸ Light</button>
-        <button id="notesCornerBtn" type="button" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-xs">ðŸ“ EN Notes</button>
+        <button id="themeBtn" type="button" class="px-2.5 py-1.5 rounded-lg card-muted text-xs font-bold">&#9728; Light</button>
+        <button id="notesCornerBtn" type="button" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-xs">&#128221; EN Notes</button>
         <button id="mobTopicsBtn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold">Chapters</button>
       </div>
     </div>
@@ -46,10 +48,10 @@
   </div>
 
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 card-surface border-t px-2 py-2 grid grid-cols-4 gap-1">
-    <button type="button" data-nav="chapters" class="mob-nav-btn"><span>ðŸ“š</span><span>Chapters</span></button>
-    <button type="button" data-nav="videos" class="mob-nav-btn"><span>ðŸŽ¬</span><span>Video Hub</span></button>
-    <button type="button" data-nav="lab" class="mob-nav-btn"><span>âš¡</span><span>Lab</span></button>
-    <button id="mobNotesBtn" type="button" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-400 text-slate-950"><span>ðŸ“</span><span>EN Notes</span></button>
+    <button type="button" data-nav="chapters" class="mob-nav-btn"><span>&#128218;</span><span>Chapters</span></button>
+    <button type="button" data-nav="videos" class="mob-nav-btn"><span>&#127916;</span><span>Video Hub</span></button>
+    <button type="button" data-nav="lab" class="mob-nav-btn"><span>&#9889;</span><span>Lab</span></button>
+    <button id="mobNotesBtn" type="button" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-400 text-slate-950"><span>&#128221;</span><span>EN Notes</span></button>
   </nav>
 
   <div id="notesDrawer" class="fixed inset-y-0 right-0 z-50 w-full sm:w-[430px] bg-white shadow-2xl border-l border-slate-300 transform translate-x-full transition-transform duration-200 flex flex-col">
@@ -60,7 +62,7 @@
       </div>
       <div class="flex items-center gap-2">
         <button id="copyNotesBtn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold">Copy</button>
-        <button id="closeNotesBtn" type="button" class="w-8 h-8 rounded-lg bg-white border border-slate-300 text-slate-800 font-bold">âœ•</button>
+        <button id="closeNotesBtn" type="button" class="w-8 h-8 rounded-lg bg-white border border-slate-300 text-slate-800 font-bold">✕</button>
       </div>
     </div>
     <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-xs text-slate-700">
@@ -76,4 +78,3 @@
   <script src="js/app.js"></script>
 </body>
 </html>
-

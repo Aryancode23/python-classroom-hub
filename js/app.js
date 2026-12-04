@@ -3,13 +3,13 @@
   const STORE = "py_c68_v2";
   const st = {
     theme: "dark", nav: "chapters", student: "Nainshi",
-    chId: 3, lIdx: 0, tab: "learn",
+    chId: 4, lIdx: 0, tab: "learn",
     done: new Set(), revealed: new Set(), xp: 0,
     notesOpen: false, notesAll: false,
-    labCode: 'a = 4\nb = 5\nprint(a + b)', labInputs: "Nainshi\n12", labOut: "", labErr: false, labHint: "",
+    labCode: 'print("Nainshi")', labOut: "", labErr: false, labHint: "",
     sim: { bits: [1, 0, 1, 0], interpStep: 0, interpErr: false, pyCard: "yt",
            interCode: 'print("Nainshi")', interLost: false, scriptCode: 'print("Nainshi")', scriptSaved: false,
-           pPart: "print", escMode: "newline", varName: "marks", varVal: "95", typePick: "25", castMode: "int" }
+           pPart: "print", escMode: "newline", varName: "marks", varVal: "95", typePick: "25", castMode: "int", inName: "Sir", inAge: "28", inSub: "Python", opA: 10, opB: 3, upiBal: 500, upiPin: true, loopStop: 6, loopStep: 1, patRows: 4 }
   };
 
   function load() {
@@ -58,248 +58,22 @@
   }
 
   function runLab(code) {
-    const lines = code.replace(/\r\n/g, "\n").split("\n");
-    const out = [];
-    const env = { True: true, False: false, None: null };
-
-    function pyStr(v) {
-      if (v === true) return "True";
-      if (v === false) return "False";
-      if (v === null || v === undefined) return "None";
-      if (Array.isArray(v)) return "[" + v.map(x => typeof x === "string" ? `'${x}'` : pyStr(x)).join(", ") + "]";
-      if (typeof v === "object" && v.__py_type__) return `<class '${v.__py_type__}'>`;
-      return String(v);
-    }
-
-    function stripComment(ln) {
-      let q = null;
-      for (let i = 0; i < ln.length; i++) {
-        const c = ln[i];
-        if (q) { if (c === q && ln[i - 1] !== "\\") q = null; }
-        else { if (c === '"' || c === "'") q = c; else if (c === "#") return ln.slice(0, i); }
-      }
-      return ln;
-    }
-
-    function splitArgs(str) {
-      const res = []; let cur = "", q = null, d = 0;
-      for (let i = 0; i < str.length; i++) {
-        const c = str[i];
-        if (q) { cur += c; if (c === q && str[i - 1] !== "\\") q = null; }
-        else {
-          if (c === '"' || c === "'") { q = c; cur += c; }
-          else if ("([{".includes(c)) { d++; cur += c; }
-          else if (")]}".includes(c)) { d--; cur += c; }
-          else if (c === "," && d === 0) { res.push(cur.trim()); cur = ""; }
-          else cur += c;
-        }
-      }
-      if (cur.trim()) res.push(cur.trim());
-      return res;
-    }
-
-    const inputQueue = (st.labInputs || "").split("\n");
-    let inputIdx = 0;
-
-    function evalExpr(expr) {
-      let e = expr.trim();
-      // f-strings
-      e = e.replace(/\bf(["'])((?:\\.|(?!\1).)*)\1/g, (_, q, inner) => {
-        const parts = []; let last = 0, m;
-        const re = /\{([^}]+)\}/g;
-        while ((m = re.exec(inner)) !== null) {
-          if (m.index > last) parts.push(JSON.stringify(inner.slice(last, m.index)));
-          parts.push(JSON.stringify(pyStr(evalExpr(m[1]))));
-          last = re.lastIndex;
-        }
-        if (last < inner.length) parts.push(JSON.stringify(inner.slice(last)));
-        return parts.length ? "(" + parts.join(" + ") + ")" : '""';
-      });
-      // Python operators -> JS
-      e = e.replace(/\bTrue\b/g, "true").replace(/\bFalse\b/g, "false").replace(/\bNone\b/g, "null");
-      e = e.replace(/\band\b/g, "&&").replace(/\bor\b/g, "||").replace(/\bnot\s+/g, "!");
-      e = e.replace(/(\w+|\([^)]+\))\s*\/\/\s*(\w+|\([^)]+\))/g, "Math.floor(($1)/($2))");
-
-      // Shadow window.print & browser globals so browser Print/PDF dialog NEVER opens!
-      const helpers = {
-        print: (...args) => { out.push(args.map(pyStr).join(" ")); return null; },
-        Print: () => { throw new Error("NameError: name 'Print' is not defined"); },
-        int: v => { const n = parseInt(v, 10); if (isNaN(n)) throw new Error(`ValueError: invalid literal for int(): '${v}'`); return n; },
-        float: v => { const n = parseFloat(v); if (isNaN(n)) throw new Error(`ValueError: invalid float: '${v}'`); return n; },
-        str: v => pyStr(v),
-        bool: v => Boolean(v),
-        len: v => (v && v.length !== undefined ? v.length : 0),
-        abs: Math.abs, round: Math.round, max: Math.max, min: Math.min,
-        sum: a => a.reduce((x, y) => x + y, 0),
-        range: (a, b, step = 1) => {
-          const stv = b === undefined ? 0 : a, spv = b === undefined ? a : b, r = [];
-          if (step === 0) throw new Error("ValueError: range() arg 3 must not be zero");
-          for (let i = stv; step > 0 ? i < spv : i > spv; i += step) r.push(i);
-          return r;
-        },
-        type: v => {
-          let t = typeof v === "number" ? (Number.isInteger(v) ? "int" : "float")
-                : (typeof v === "string" ? "str" : (typeof v === "boolean" ? "bool" : (Array.isArray(v) ? "list" : "NoneType")));
-          return { __py_type__: t };
-        },
-        input: (promptTxt = "") => {
-          const val = (inputIdx < inputQueue.length && inputQueue[inputIdx] !== "") ? inputQueue[inputIdx++] : st.student;
-          if (promptTxt) out.push(String(promptTxt) + val);
-          return val;
-        }
-      };
-
-      const scope = Object.assign({}, helpers, env);
-      const keys = Object.keys(scope).filter(k => /^[a-zA-Z_]\w*$/.test(k));
-      const vals = keys.map(k => scope[k]);
-      try {
-        const res = new Function(...keys, `"use strict"; return (${e});`)(...vals);
-        if ((res === Infinity || res === -Infinity || Number.isNaN(res)) && /\/\s*0\b/.test(e)) {
-          throw new Error("ZeroDivisionError: division by zero");
-        }
-        return res;
-      } catch (err) {
-        if (err instanceof ReferenceError) {
-          const m = err.message.match(/(\w+) is not defined/);
-          throw new Error(`NameError: name '${m ? m[1] : "name"}' is not defined`);
-        }
-        throw err;
+    const lines = code.replace(/\r\n/g, "\n").split("\n"), out = [];
+    for (let i = 0; i < lines.length; i++) {
+      const raw = lines[i];
+      if (!raw.trim() || raw.trim().startsWith("#")) continue;
+      if (/^\s+/.test(raw)) throw new Error(`IndentationError on line ${i + 1}`);
+      const s = raw.trim();
+      if (/^Print\s*\(/.test(s)) throw new Error("NameError: name 'Print' is not defined");
+      if (s.startsWith("print(") && s.endsWith(")")) {
+        const inner = s.slice(6, -1).trim();
+        out.push(inner ? String(new Function(`return (${inner});`)()) : "");
+      } else {
+        const v = new Function(`return (${s});`)();
+        if (v !== undefined) out.push(String(v));
       }
     }
-
-    function skipBlock(idx, parentInd) {
-      let k = idx;
-      while (k < lines.length) {
-        const r = stripComment(lines[k]);
-        if (!r.trim()) { k++; continue; }
-        if (r.match(/^(\s*)/)[1].length <= parentInd) break;
-        k++;
-      }
-      return k;
-    }
-
-    function runBlock(startIdx, expInd) {
-      let i = startIdx;
-      let ctrl = null;
-      while (i < lines.length) {
-        const raw = stripComment(lines[i]);
-        if (!raw.trim()) { i++; continue; }
-        const ind = raw.match(/^(\s*)/)[1].length;
-        if (ind < expInd) break;
-        if (ind > expInd) throw new Error(`IndentationError: unexpected indent on line ${i + 1}`);
-        const s = raw.trim();
-
-        if (s === "pass") { i++; continue; }
-        if (s === "break") return { next: i + 1, ctrl: "break" };
-        if (s === "continue") return { next: i + 1, ctrl: "continue" };
-
-        if (/^Print\s*\(/.test(s)) throw new Error("NameError: name 'Print' is not defined");
-        if (/^print\b/.test(s) && !/^print\s*\(/.test(s)) throw new Error(`SyntaxError: Missing parentheses in call to 'print' on line ${i + 1}`);
-
-        if (/^print\s*\(/.test(s) && s.endsWith(")")) {
-          const inner = s.slice(s.indexOf("(") + 1, -1);
-          const rawArgs = inner.trim() ? splitArgs(inner) : [];
-          let sep = " ", endStr = "\n";
-          const pos = [];
-          for (const a of rawArgs) {
-            if (/^sep\s*=/.test(a)) sep = pyStr(evalExpr(a.replace(/^sep\s*=\s*/, "")));
-            else if (/^end\s*=/.test(a)) endStr = pyStr(evalExpr(a.replace(/^end\s*=\s*/, "")));
-            else pos.push(pyStr(evalExpr(a)));
-          }
-          const textLine = pos.join(sep);
-          if (endStr === "\n") out.push(textLine);
-          else if (out.length === 0) out.push(textLine + endStr);
-          else out[out.length - 1] += textLine + endStr;
-          i++;
-        } else if (s.startsWith("if ") && s.endsWith(":")) {
-          const cond = Boolean(evalExpr(s.slice(3, -1)));
-          let nextI = i + 1, matched = false;
-          const bInd = nextI < lines.length && stripComment(lines[nextI]).trim() ? stripComment(lines[nextI]).match(/^(\s*)/)[1].length : expInd + 4;
-          if (cond) {
-            const r = runBlock(nextI, bInd);
-            nextI = skipBlock(nextI, expInd);
-            matched = true;
-            if (r.ctrl) return { next: nextI, ctrl: r.ctrl };
-          } else nextI = skipBlock(nextI, expInd);
-          while (nextI < lines.length) {
-            const r3 = stripComment(lines[nextI]);
-            if (!r3.trim()) { nextI++; continue; }
-            if (r3.match(/^(\s*)/)[1].length !== expInd) break;
-            const st3 = r3.trim();
-            if (st3.startsWith("elif ") && st3.endsWith(":")) {
-              const c2 = !matched && Boolean(evalExpr(st3.slice(5, -1)));
-              nextI++;
-              const bi2 = nextI < lines.length && stripComment(lines[nextI]).trim() ? stripComment(lines[nextI]).match(/^(\s*)/)[1].length : expInd + 4;
-              if (c2) { const r = runBlock(nextI, bi2); nextI = skipBlock(nextI, expInd); matched = true; if (r.ctrl) return { next: nextI, ctrl: r.ctrl }; }
-              else nextI = skipBlock(nextI, expInd);
-            } else if (st3 === "else:") {
-              nextI++;
-              const bi2 = nextI < lines.length && stripComment(lines[nextI]).trim() ? stripComment(lines[nextI]).match(/^(\s*)/)[1].length : expInd + 4;
-              if (!matched) { const r = runBlock(nextI, bi2); nextI = skipBlock(nextI, expInd); if (r.ctrl) return { next: nextI, ctrl: r.ctrl }; }
-              else nextI = skipBlock(nextI, expInd);
-              break;
-            } else break;
-          }
-          i = nextI;
-        } else if (s.startsWith("for ") && s.includes(" in ") && s.endsWith(":")) {
-          const m = s.match(/^for\s+([a-zA-Z_]\w*)\s+in\s+(.+):$/);
-          if (!m) throw new Error(`SyntaxError: invalid for loop on line ${i + 1}`);
-          const seq = evalExpr(m[2]);
-          const bodyStart = i + 1;
-          const bInd = bodyStart < lines.length && stripComment(lines[bodyStart]).trim() ? stripComment(lines[bodyStart]).match(/^(\s*)/)[1].length : expInd + 4;
-          for (const item of seq) {
-            env[m[1]] = item;
-            const r = runBlock(bodyStart, bInd);
-            if (r.ctrl === "break") break;
-          }
-          i = skipBlock(bodyStart, expInd);
-        } else if (s.startsWith("while ") && s.endsWith(":")) {
-          const condExpr = s.slice(6, -1);
-          const bodyStart = i + 1;
-          const bInd = bodyStart < lines.length && stripComment(lines[bodyStart]).trim() ? stripComment(lines[bodyStart]).match(/^(\s*)/)[1].length : expInd + 4;
-          let guard = 0;
-          while (Boolean(evalExpr(condExpr))) {
-            if (++guard > 500) throw new Error("RuntimeError: Infinite loop stopped safely (500+ steps)!");
-            const r = runBlock(bodyStart, bInd);
-            if (r.ctrl === "break") break;
-          }
-          i = skipBlock(bodyStart, expInd);
-        } else if (/^[a-zA-Z_]\w*\s*(\+=|-=|\*=|\/=)\s*.+$/.test(s)) {
-          const m = s.match(/^([a-zA-Z_]\w*)\s*(\+=|-=|\*=|\/=)\s*(.+)$/);
-          const vn = m[1], op = m[2], rhs = evalExpr(m[3]);
-          if (!(vn in env)) throw new Error(`NameError: name '${vn}' is not defined`);
-          if (op === "+=") env[vn] = env[vn] + rhs;
-          else if (op === "-=") env[vn] = env[vn] - rhs;
-          else if (op === "*=") env[vn] = env[vn] * rhs;
-          else if (op === "/=") env[vn] = env[vn] / rhs;
-          i++;
-        } else if (/^[^=<>!]+=(?!=).+$/.test(s)) {
-          const eq = s.indexOf("=");
-          const lhs = s.slice(0, eq).trim(), rhs = s.slice(eq + 1).trim();
-          const lp = splitArgs(lhs), rp = splitArgs(rhs);
-          if (lp.length > 1 && lp.length === rp.length) {
-            const vals = rp.map(evalExpr);
-            lp.forEach((k, idx) => {
-              if (!/^[a-zA-Z_]\w*$/.test(k)) throw new Error(`SyntaxError: invalid variable name '${k}'`);
-              env[k] = vals[idx];
-            });
-          } else {
-            if (!/^[a-zA-Z_]\w*$/.test(lhs)) throw new Error(`SyntaxError: invalid variable name '${lhs}'`);
-            env[lhs] = evalExpr(rhs);
-          }
-          // Assignment NEVER prints anything!
-          i++;
-        } else {
-          // Expression statement (e.g. standalone 25 + 15 in Scratchpad): only show if no print() used
-          evalExpr(s);
-          i++;
-        }
-      }
-      return { next: i, ctrl };
-    }
-
-    runBlock(0, 0);
-    return out.length ? out.join("\n") : "(Code ran cleanly! Use print(...) to display output on screen.)";
+    return out.length ? out.join("\n") : "(Ran cleanly!)";
   }
 
   function labHint(code, err) {
@@ -528,7 +302,14 @@
               <input id="inlineVidFile" type="file" accept="video/mp4,video/*" class="hidden" />
             </label>
           </div>
-          <video id="inlineVidEl" controls playsinline src="${esc(ch.videoFile)}" class="w-full rounded-2xl bg-black border border-slate-700 max-h-[460px]"></video>
+          <video id="inlineVidEl" controls playsinline preload="metadata" class="w-full rounded-2xl bg-black border border-slate-700 max-h-[480px]">
+            <source src="./${esc(ch.videoFile)}" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+          <div id="vidStatusBar" class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+            <span>Video file: <code class="text-sky-500">./${esc(ch.videoFile)}</code></span>
+            <a href="./${esc(ch.videoFile)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 font-bold">Open / Download MP4 &#8599;</a>
+          </div>
           <div class="rounded-xl card-muted p-4">
             <div class="text-xs font-extrabold uppercase text-blue-600 dark:text-sky-300 mb-2">वीडियो देखने के बाद 3 सवाल</div>
             <ul class="space-y-1.5 text-xs sm:text-sm">${ch.videoQuestions.map(q => `<li>${esc(q)}</li>`).join("")}</ul>
@@ -558,6 +339,8 @@
         ${st.lIdx > 0 ? `<button type="button" data-gol="${st.lIdx - 1}" class="go-lesson-btn px-4 py-2 rounded-xl card-surface text-xs font-bold">← Previous Lesson</button>` : `<div></div>`}
         ${st.lIdx < ch.lessons.length - 1 ? `<button type="button" data-gol="${st.lIdx + 1}" class="go-lesson-btn px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold">Next Lesson →</button>` : `<div></div>`}
       </div>`;
+    const _v = document.getElementById("inlineVidEl");
+    if (_v) { try { _v.load(); } catch(e) {} }
   }
 
   function renderAll() { renderHeader(); renderSidebar(); renderMain(); renderNotes(); }
@@ -622,6 +405,12 @@
         else if (a === "escm") st.sim.escMode = sb.dataset.v;
         else if (a === "tpick") st.sim.typePick = sb.dataset.v;
         else if (a === "cmode") st.sim.castMode = sb.dataset.v;
+        else if (a === "opset") { const [x,y] = sb.dataset.v.split(",").map(Number); st.sim.opA=x; st.sim.opB=y; }
+        else if (a === "upibal") st.sim.upiBal = Number(sb.dataset.v);
+        else if (a === "upipin") st.sim.upiPin = !st.sim.upiPin;
+        else if (a === "lstop") st.sim.loopStop = Number(sb.dataset.v);
+        else if (a === "lstep") st.sim.loopStep = Number(sb.dataset.v);
+        else if (a === "prows") st.sim.patRows = Number(sb.dataset.v);
         renderMain(); return;
       }
       if (e.target.closest("#runLabBtn")) {
@@ -642,11 +431,13 @@
     });
     document.getElementById("mainContent").addEventListener("input", e => {
       if (e.target.id === "labEditor") st.labCode = e.target.value;
-      if (e.target.id === "labInputs") st.labInputs = e.target.value;
       if (e.target.id === "simInterIn") { st.sim.interCode = e.target.value; st.sim.interLost = false; }
       if (e.target.id === "simScriptIn") { st.sim.scriptCode = e.target.value; st.sim.scriptSaved = false; }
       if (e.target.id === "simVarName") { st.sim.varName = e.target.value; renderMain(); }
       if (e.target.id === "simVarVal") { st.sim.varVal = e.target.value; renderMain(); }
+      if (e.target.id === "simInName") { st.sim.inName = e.target.value; renderMain(); }
+      if (e.target.id === "simInAge") { st.sim.inAge = e.target.value; renderMain(); }
+      if (e.target.id === "simInSub") { st.sim.inSub = e.target.value; renderMain(); }
     });
     renderAll();
   }

@@ -252,6 +252,100 @@ window.C68_SIMS = {
           <div class="mt-2 text-xs font-bold text-amber-600 dark:text-amber-300">💡 ${esc(map.note)}</div>
         </div>`;
     }
+    if (simType === "input_lab") {
+      const aNum = parseInt(st.sim.inAge, 10);
+      const validAge = !isNaN(aNum);
+      return `
+        <div class="rounded-2xl p-4 sm:p-5 border-2 border-sky-500/40 bg-gradient-to-br from-sky-500/10 to-indigo-500/10">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-300 mb-3">⌨️ Interactive Lab: Dabbu's Student Info input() Simulator!</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
+            <input id="simInName" type="text" value="${esc(st.sim.inName)}" placeholder="Name" class="rounded-lg bg-slate-950 text-sky-300 font-mono text-xs px-3 py-2 border border-slate-700" />
+            <input id="simInAge" type="text" value="${esc(st.sim.inAge)}" placeholder="Age (e.g. 12)" class="rounded-lg bg-slate-950 text-amber-300 font-mono text-xs px-3 py-2 border border-slate-700" />
+            <input id="simInSub" type="text" value="${esc(st.sim.inSub)}" placeholder="Fav Subject" class="rounded-lg bg-slate-950 text-emerald-300 font-mono text-xs px-3 py-2 border border-slate-700" />
+          </div>
+          <div class="rounded-xl bg-slate-950 p-3.5 text-xs font-mono text-emerald-300 border border-slate-800 space-y-1">
+            <div>Raw input() Age: "${esc(st.sim.inAge)}" (str)</div>
+            <div>After int(input()): ${validAge ? `${aNum} → In 5 years: ${aNum + 5}` : "ValueError (digits daalo!)"}</div>
+            <div class="text-sky-300">Output: Namaste ${esc(st.sim.inName)}! Fav Subject: ${esc(st.sim.inSub)}</div>
+          </div>
+        </div>`;
+    }
+    if (simType === "ops_lab") {
+      const a = st.sim.opA, b = st.sim.opB;
+      return `
+        <div class="rounded-2xl p-4 sm:p-5 border-2 border-amber-500/40 bg-gradient-to-br from-amber-500/10 to-orange-500/10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-300">➗ Interactive Lab: / vs // vs % Live Calculator!</span>
+            <div class="flex gap-1.5">
+              ${[[10,3],[25,4],[17,5]].map(([x,y]) => `<button type="button" data-sim="opset" data-v="${x},${y}" class="sim-btn px-2.5 py-1 rounded-lg text-xs font-bold ${a===x&&b===y?'bg-amber-400 text-slate-950':'card-surface'}">${x} &amp; ${y}</button>`).join("")}
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center font-mono text-xs">
+            <div class="rounded-xl bg-slate-950 p-3 border border-sky-500/40 text-sky-300"><div class="text-[10px] text-slate-400">Normal /</div><div class="text-base font-extrabold">${a} / ${b} = ${(a/b).toFixed(2)}</div></div>
+            <div class="rounded-xl bg-slate-950 p-3 border border-emerald-500/40 text-emerald-300"><div class="text-[10px] text-slate-400">Floor //</div><div class="text-base font-extrabold">${a} // ${b} = ${Math.floor(a/b)}</div></div>
+            <div class="rounded-xl bg-slate-950 p-3 border border-amber-500/40 text-amber-300"><div class="text-[10px] text-slate-400">Remainder %</div><div class="text-base font-extrabold">${a} % ${b} = ${a%b}</div></div>
+          </div>
+        </div>`;
+    }
+    if (simType === "upi_lab") {
+      const ok = st.sim.upiPin && st.sim.upiBal >= 200;
+      return `
+        <div class="rounded-2xl p-4 sm:p-5 border-2 border-emerald-500/40 bg-gradient-to-br from-emerald-500/10 to-sky-500/10">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-300 mb-3">📱 Interactive Lab: Real-Time UPI Payment Simulator (if / else!)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-center">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between card-surface rounded-xl px-3 py-2 text-xs font-bold">
+                <span>Balance: ₹${st.sim.upiBal} (Bill: ₹200)</span>
+                <div class="flex gap-1">
+                  <button type="button" data-sim="upibal" data-v="100" class="sim-btn px-2 py-1 rounded ${st.sim.upiBal===100?'bg-sky-500 text-slate-950':'card-muted'}">₹100</button>
+                  <button type="button" data-sim="upibal" data-v="500" class="sim-btn px-2 py-1 rounded ${st.sim.upiBal===500?'bg-sky-500 text-slate-950':'card-muted'}">₹500</button>
+                </div>
+              </div>
+              <button type="button" data-sim="upipin" class="sim-btn w-full py-2 rounded-xl text-xs font-extrabold ${st.sim.upiPin?'bg-emerald-500 text-slate-950':'bg-rose-600 text-white'}">
+                UPI PIN: ${st.sim.upiPin ? "Correct ✓ (Tap to Test Wrong PIN)" : "Wrong ✕ (Tap to Fix PIN)"}
+              </button>
+            </div>
+            <div class="rounded-2xl p-4 text-center border-2 ${ok?'bg-emerald-500/20 border-emerald-400':'bg-rose-500/20 border-rose-500'}">
+              <div class="text-3xl">${ok?"✅":"❌"}</div>
+              <div class="text-sm font-extrabold mt-1">${ok?"GREEN TICK: Payment Done!":"RED CROSS: Payment Failed!"}</div>
+              <div class="text-[11px] text-muted mt-0.5">${!st.sim.upiPin?"Wrong PIN → else block!":(st.sim.upiBal<200?"Low Balance → else block!":"Condition True → if block!")}</div>
+            </div>
+          </div>
+        </div>`;
+    }
+    if (simType === "loop_lab") {
+      const stop = st.sim.loopStop, step = st.sim.loopStep;
+      const nums = [];
+      for (let i = 1; i < stop; i += step) nums.push(i);
+      return `
+        <div class="rounded-2xl p-4 sm:p-5 border-2 border-fuchsia-500/40 bg-gradient-to-br from-fuchsia-500/10 to-indigo-500/10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-fuchsia-600 dark:text-fuchsia-300">🔁 Interactive Lab: Live range(1, ${stop}, ${step}) Explorer!</span>
+            <div class="flex gap-1.5">
+              ${[5, 8, 11].map(v => `<button type="button" data-sim="lstop" data-v="${v}" class="sim-btn px-2 py-1 rounded text-xs font-bold ${stop===v?'bg-fuchsia-600 text-white':'card-surface'}">Stop=${v}</button>`).join("")}
+              ${[1, 2].map(v => `<button type="button" data-sim="lstep" data-v="${v}" class="sim-btn px-2 py-1 rounded text-xs font-bold ${step===v?'bg-sky-500 text-slate-950':'card-surface'}">Step=${v}</button>`).join("")}
+            </div>
+          </div>
+          <div class="rounded-xl bg-slate-950 p-3 font-mono text-xs text-emerald-300">
+            for i in range(1, ${stop}, ${step}):  →  <b>[ ${nums.join(", ")} ]</b>  (ध्यान दो: ${stop} शामिल नहीं है!)
+          </div>
+        </div>`;
+    }
+    if (simType === "pattern_lab") {
+      const r = st.sim.patRows;
+      let pat = "";
+      for (let i = 1; i <= r; i++) pat += "* ".repeat(i) + "\n";
+      return `
+        <div class="rounded-2xl p-4 sm:p-5 border-2 border-indigo-500/40 bg-gradient-to-br from-indigo-500/10 to-emerald-500/10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">⭐ Interactive Lab: Live Star Pattern Builder!</span>
+            <div class="flex gap-1.5">
+              ${[3, 4, 5, 6].map(v => `<button type="button" data-sim="prows" data-v="${v}" class="sim-btn px-2.5 py-1 rounded-lg text-xs font-bold ${r===v?'bg-indigo-600 text-white':'card-surface'}">${v} Rows</button>`).join("")}
+            </div>
+          </div>
+          <pre class="rounded-xl bg-slate-950 p-3.5 text-amber-300 font-mono text-sm leading-snug">${esc(pat.trim())}</pre>
+        </div>`;
+    }
     return "";
   }
 };
