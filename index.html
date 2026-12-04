@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Classroom Hub (Classes 6–8) — Phase 3 • Variables & Data Types</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-30 card-surface border-b">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-extrabold flex items-center justify-center text-sm shrink-0">Py</div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold truncate">Python Classroom Hub</h1>
+          <p class="text-[10px] sm:text-xs text-muted truncate">Classes 6, 7 &amp; 8 • 8 Chapters • Phase 3</p>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-1 card-muted p-1 rounded-xl">
+        <button type="button" data-nav="chapters" class="top-nav-btn">Chapters</button>
+        <button type="button" data-nav="videos" class="top-nav-btn">Video Hub</button>
+        <button type="button" data-nav="lab" class="top-nav-btn">Python Lab</button>
+      </nav>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <span id="xpBadge" class="px-2 py-1 rounded-full bg-amber-400/20 text-amber-600 dark:text-amber-300 text-[11px] font-extrabold">⚡ 0 XP</span>
+        <select id="studentSelect" aria-label="Student name" class="card-muted text-xs font-bold rounded-lg px-2 py-1.5"></select>
+        <button id="themeBtn" type="button" class="px-2.5 py-1.5 rounded-lg card-muted text-xs font-bold">☀️ Light</button>
+        <button id="notesCornerBtn" type="button" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-xs">📝 EN Notes</button>
+        <button id="mobTopicsBtn" type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold">Chapters</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-7xl w-full mx-auto flex-1 flex relative">
+    <div id="mobileBackdrop" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
+    <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-40 lg:z-10 w-72 h-[calc(100vh-4rem)] card-surface border-r flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0">
+      <nav id="chapterNav" class="flex-1 overflow-y-auto scroll-thin p-3 pb-24 lg:pb-6"></nav>
+    </aside>
+    <main id="mainContent" class="flex-1 min-w-0 px-3.5 sm:px-6 lg:px-8 py-5 max-w-5xl mx-auto w-full pb-28 md:pb-24"></main>
+  </div>
+
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 card-surface border-t px-2 py-2 grid grid-cols-4 gap-1">
+    <button type="button" data-nav="chapters" class="mob-nav-btn"><span>📚</span><span>Chapters</span></button>
+    <button type="button" data-nav="videos" class="mob-nav-btn"><span>🎬</span><span>Video Hub</span></button>
+    <button type="button" data-nav="lab" class="mob-nav-btn"><span>⚡</span><span>Lab</span></button>
+    <button id="mobNotesBtn" type="button" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-400 text-slate-950"><span>📝</span><span>EN Notes</span></button>
+  </nav>
+
+  <div id="notesDrawer" class="fixed inset-y-0 right-0 z-50 w-full sm:w-[430px] bg-white shadow-2xl border-l border-slate-300 transform translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="p-4 border-b border-amber-200 bg-amber-50 flex items-center justify-between gap-2">
+      <div>
+        <div class="text-[11px] font-extrabold uppercase text-amber-800">English Copy Notes Mode</div>
+        <h3 id="notesTitle" class="text-sm font-bold text-slate-950">Notes</h3>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="copyNotesBtn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold">Copy</button>
+        <button id="closeNotesBtn" type="button" class="w-8 h-8 rounded-lg bg-white border border-slate-300 text-slate-800 font-bold">✕</button>
+      </div>
+    </div>
+    <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-xs text-slate-700">
+      <span>Write neatly in your school copy!</span>
+      <button id="toggleAllNotesBtn" type="button" class="text-blue-700 font-bold hover:underline">All Chapter Notes</button>
+    </div>
+    <div id="notesBody" class="flex-1 overflow-y-auto scroll-thin p-5 notebook-paper text-sm space-y-4"></div>
+  </div>
+
+  <div id="toast" class="fixed top-20 right-4 z-50 hidden bg-slate-900 text-white border border-sky-500/50 text-xs font-bold px-4 py-2.5 rounded-xl shadow-2xl"></div>
+  <script src="data/ch1.js"></script>
+  <script src="js/simulators.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
